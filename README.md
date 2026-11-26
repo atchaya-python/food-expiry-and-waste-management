@@ -69,23 +69,30 @@ The Food Expiry & Waste Management System is a web-based application developed u
 ## How to Run the Project
 
 1. Install Python.
-2. Install Django using:
+2. Install the required dependencies:
 
-   `pip install django`
+   `pip install -r requirements.txt`
 
 3. Open the project folder in the terminal.
-4. Run database migrations:
+4. Configure your `.env` file with your own Django secret key.
+5. Run database migrations:
 
    `python manage.py migrate`
 
-5. Start the Django server:
+6. Start the Django server:
 
    `python manage.py runserver`
 
-6. Open the application:
+7. Open the application:
 
    `http://127.0.0.1:8000/`
 
 ## Project Purpose
 
 This project aims to improve food inventory management, reduce food wastage, and simplify food donation management through a web-based application.
+
+## Developer
+
+**Atchaya Selvaraj**
+
+GitHub: https://github.com/atchaya-python
