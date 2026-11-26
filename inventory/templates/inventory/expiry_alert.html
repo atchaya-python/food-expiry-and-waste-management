@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Expiry Alerts</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7f4;
+            color: #26352c;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(120deg, #145c38, #26945b);
+            color: white;
+            padding: 35px 6%;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #e0f5e7;
+            font-size: 15px;
+        }
+
+        /* Main Container */
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .section-title {
+            color: #205d3c;
+            font-size: 22px;
+            margin-bottom: 22px;
+        }
+
+        /* Alert Grid */
+        .alert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .alert-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border-top: 5px solid #18794e;
+            min-width: 0;
+        }
+
+        .expired-card {
+            border-top-color: #dc3545;
+        }
+
+        .soon-card {
+            border-top-color: #e6a23c;
+        }
+
+        .fresh-card {
+            border-top-color: #218838;
+        }
+
+        .alert-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .alert-icon {
+            font-size: 27px;
+        }
+
+        .alert-heading h2 {
+            font-size: 19px;
+        }
+
+        .expired-card h2 {
+            color: #c0392b;
+        }
+
+        .soon-card h2 {
+            color: #c48720;
+        }
+
+        .fresh-card h2 {
+            color: #218838;
+        }
+
+        /* Food Items */
+        .food-item {
+            background: #f7faf8;
+            border: 1px solid #e5eee7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .food-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .food-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #205d3c;
+        }
+
+        .food-info {
+            color: #66756b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .empty-state {
+            background: #f7faf8;
+            padding: 18px;
+            border-radius: 8px;
+            color: #718078;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Navigation */
+        .navigation-card {
+            background: white;
+            padding: 22px;
+            margin-top: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 19px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            background: #18794e;
+            color: white;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #145c38;
+            transform: translateY(-2px);
+        }
+
+        .btn-light {
+            background: #edf5ef;
+            color: #17683e;
+            border: 1px solid #b9d8c3;
+        }
+
+        .btn-light:hover {
+            background: #dcefe1;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 10px;
+            color: #718078;
+            font-size: 13px;
+        }
+
+        /* Tablet and Laptop Responsive */
+@media (max-width: 1400px) {
+    .alert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 650px) {
+
+    .header {
+        padding: 28px 5%;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .alert-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation .btn {
+        text-align: center;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+
+        <h1>🌿 Food Expiry Alert System</h1>
+
+        <p>Monitor food expiry dates and prevent unnecessary food waste.</p>
+
+    </div>
+
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <h2 class="section-title">Expiry Alert Overview</h2>
+
+        <div class="alert-grid">
+
+            <!-- Expired Foods -->
+            <div class="alert-card expired-card">
+
+                <div class="alert-heading">
+                    <span class="alert-icon">⚠️</span>
+                    <h2>Expired Food Items</h2>
+                </div>
+
+                {% for food in expired_foods %}
+
+                    <div class="food-item">
+
+                        <div class="food-name">
+                            {{ food.name }}
+                        </div>
+
+                        <div class="food-info">
+                            Category: {{ food.category }}<br>
+                            Quantity: {{ food.quantity }}<br>
+                            Expiry Date: {{ food.expiry_date|date:"d M Y" }}
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="empty-state">
+                        No expired food items.
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Expiring Soon -->
+            <div class="alert-card soon-card">
+
+                <div class="alert-heading">
+                    <span class="alert-icon">⏳</span>
+                    <h2>Expiring Within 3 Days</h2>
+                </div>
+
+                {% for food in expiring_soon %}
+
+                    <div class="food-item">
+
+                        <div class="food-name">
+                            {{ food.name }}
+                        </div>
+
+                        <div class="food-info">
+                            Category: {{ food.category }}<br>
+                            Quantity: {{ food.quantity }}<br>
+                            Expiry Date: {{ food.expiry_date|date:"d M Y" }}
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="empty-state">
+                        No food items expiring soon.
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Fresh Foods -->
+            <div class="alert-card fresh-card">
+
+                <div class="alert-heading">
+                    <span class="alert-icon">🥬</span>
+                    <h2>Fresh Food Items</h2>
+                </div>
+
+                {% for food in fresh_foods %}
+
+                    <div class="food-item">
+
+                        <div class="food-name">
+                            {{ food.name }}
+                        </div>
+
+                        <div class="food-info">
+                            Category: {{ food.category }}<br>
+                            Quantity: {{ food.quantity }}<br>
+                            Expiry Date: {{ food.expiry_date|date:"d M Y" }}
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="empty-state">
+                        No fresh food items.
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <div class="navigation-card">
+
+            <div class="navigation">
+
+                <a href="{% url 'food_list' %}" class="btn">
+                    Food Inventory
+                </a>
+
+                <a href="{% url 'dashboard' %}" class="btn btn-light">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'low_stock_alert' %}" class="btn btn-light">
+                    Low Stock Alerts
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="footer">
+
+        <p>Food Expiry & Waste Management System</p>
+
+        <p>Manage Food • Reduce Waste • Support Donations</p>
+
+    </div>
+
+</body>
+</html>

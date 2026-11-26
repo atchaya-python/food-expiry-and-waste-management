@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Food</title>
+</head>
+<body>
+
+    <h1>Add Food Item</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Add Food</button>
+    </form>
+
+    <a href="{% url 'food_list' %}">Back to Food List</a>
+
+</body>
+</html>

@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Management Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7f4;
+            color: #26352c;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(120deg, #145c38, #26945b);
+            color: white;
+            padding: 38px 6%;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #e0f5e7;
+            font-size: 15px;
+        }
+
+        /* Main Container */
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #205d3c;
+            margin-bottom: 22px;
+        }
+
+        /* Summary Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border-left: 5px solid #20834e;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.09);
+        }
+
+        .card .icon {
+            font-size: 30px;
+            margin-bottom: 14px;
+        }
+
+        .card h3 {
+            color: #66756b;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .card .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #205d3c;
+        }
+
+        /* Individual Card Colors */
+        .expired-card {
+            border-left-color: #dc3545;
+        }
+
+        .expired-card .number {
+            color: #dc3545;
+        }
+
+        .soon-card {
+            border-left-color: #e6a23c;
+        }
+
+        .soon-card .number {
+            color: #d18b22;
+        }
+
+        .fresh-card {
+            border-left-color: #218838;
+        }
+
+        .fresh-card .number {
+            color: #218838;
+        }
+
+        .donation-card {
+            border-left-color: #2878bd;
+        }
+
+        .donation-card .number {
+            color: #2878bd;
+        }
+
+        .available-card {
+            border-left-color: #17a078;
+        }
+
+        .available-card .number {
+            color: #17a078;
+        }
+
+        /* Navigation Section */
+        .navigation-card {
+            background: white;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .navigation-card h2 {
+            color: #205d3c;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 19px;
+            background: #18794e;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #145c38;
+            transform: translateY(-2px);
+        }
+
+        .btn-blue {
+            background: #2878bd;
+        }
+
+        .btn-blue:hover {
+            background: #1c609b;
+        }
+
+        .btn-red {
+            background: #c0392b;
+        }
+
+        .btn-red:hover {
+            background: #922b21;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 10px;
+            color: #718078;
+            font-size: 13px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 28px 5%;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .links {
+                flex-direction: column;
+            }
+
+            .links .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+
+        <h1>🌿 Food Expiry & Waste Management</h1>
+
+        <p>Welcome to your Food Management Dashboard. Monitor inventory, expiry dates and donations.</p>
+
+    </div>
+
+
+    <!-- Main Dashboard -->
+    <div class="container">
+
+        <h2 class="section-title">Dashboard Overview</h2>
+
+
+        <!-- Six Summary Cards -->
+        <div class="dashboard-grid">
+
+            <div class="card">
+
+                <div class="icon">📦</div>
+
+                <h3>Total Food Items</h3>
+
+                <div class="number">{{ total_food }}</div>
+
+            </div>
+
+
+            <div class="card expired-card">
+
+                <div class="icon">⚠️</div>
+
+                <h3>Expired Food Items</h3>
+
+                <div class="number">{{ expired_food }}</div>
+
+            </div>
+
+
+            <div class="card soon-card">
+
+                <div class="icon">⏳</div>
+
+                <h3>Expiring Soon</h3>
+
+                <div class="number">{{ expiring_soon }}</div>
+
+            </div>
+
+
+            <div class="card fresh-card">
+
+                <div class="icon">🥬</div>
+
+                <h3>Fresh Food Items</h3>
+
+                <div class="number">{{ fresh_food }}</div>
+
+            </div>
+
+
+            <div class="card donation-card">
+
+                <div class="icon">🤝</div>
+
+                <h3>Total Donations</h3>
+
+                <div class="number">{{ total_donations }}</div>
+
+            </div>
+
+
+            <div class="card available-card">
+
+                <div class="icon">🎁</div>
+
+                <h3>Available Donations</h3>
+
+                <div class="number">{{ available_donations }}</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <div class="navigation-card">
+
+            <h2>Quick Navigation</h2>
+
+            <div class="links">
+
+                <a href="{% url 'food_list' %}" class="btn">
+                    📦 Food Inventory
+                </a>
+
+                <a href="{% url 'donation_list' %}" class="btn">
+                    🤝 Food Donations
+                </a>
+
+                <a href="{% url 'expiry_alert' %}" class="btn">
+                    ⚠️ Expiry Alerts
+                </a>
+
+                <a href="{% url 'low_stock_alert' %}" class="btn">
+                    📉 Low Stock
+                </a>
+
+                <a href="{% url 'export_food_csv' %}" class="btn btn-blue">
+                    ↓ Food CSV Report
+                </a>
+
+                <a href="{% url 'export_donations_csv' %}" class="btn btn-blue">
+                    ↓ Donation CSV Report
+                </a>
+
+                <a href="{% url 'logout' %}" class="btn btn-red">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="footer">
+
+        <p>Food Expiry & Waste Management System</p>
+
+        <p>Manage Food • Reduce Waste • Support Donations</p>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Update Food Donation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7f4;
+            color: #26352c;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(120deg, #145c38, #26945b);
+            color: white;
+            padding: 35px 6%;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #e0f5e7;
+            font-size: 15px;
+        }
+
+        /* Main Container */
+        .container {
+            width: 92%;
+            max-width: 750px;
+            margin: 35px auto;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .form-card h2 {
+            color: #17683e;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #718078;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* Form Fields */
+        .donation-form p {
+            margin-bottom: 20px;
+        }
+
+        .donation-form label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #35483b;
+        }
+
+        .donation-form input,
+        .donation-form select,
+        .donation-form textarea {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cedbd1;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+
+        .donation-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .donation-form input:focus,
+        .donation-form select:focus,
+        .donation-form textarea:focus {
+            outline: none;
+            border-color: #20834e;
+            box-shadow: 0 0 0 3px rgba(32,131,78,0.10);
+        }
+
+        .donation-form .helptext {
+            display: block;
+            color: #718078;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .donation-form .errorlist {
+            color: #b42318;
+            font-size: 13px;
+            margin-bottom: 8px;
+            list-style: none;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-green {
+            background: #18794e;
+            color: white;
+        }
+
+        .btn-light {
+            background: #edf5ef;
+            color: #17683e;
+            border: 1px solid #b9d8c3;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: #718078;
+            padding: 25px 10px;
+            font-size: 13px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 650px) {
+
+            .header {
+                padding: 28px 5%;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 20px auto;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+
+        <h1>🌿 Food Donation Management</h1>
+
+        <p>Update donation details and keep your records accurate.</p>
+
+    </div>
+
+
+    <!-- Update Form -->
+    <div class="container">
+
+        <div class="form-card">
+
+            <h2>✏️ Update Food Donation</h2>
+
+            <p class="description">
+                Edit the donation information below and save your changes.
+            </p>
+
+            <form method="POST" class="donation-form">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="button-group">
+
+                    <button type="submit" class="btn btn-green">
+                        Update Donation
+                    </button>
+
+                    <a href="{% url 'donation_list' %}" class="btn btn-light">
+                        Back to Donations
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="footer">
+
+        <p>Food Expiry & Waste Management System</p>
+
+        <p>Share Food • Reduce Waste • Support Communities</p>
+
+    </div>
+
+</body>
+</html>

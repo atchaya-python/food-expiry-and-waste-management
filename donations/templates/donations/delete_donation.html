@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Food Donation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7f4;
+            color: #26352c;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(120deg, #145c38, #26945b);
+            color: white;
+            padding: 35px 6%;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #e0f5e7;
+            font-size: 15px;
+        }
+
+        /* Main Container */
+        .container {
+            width: 92%;
+            max-width: 650px;
+            margin: 50px auto;
+        }
+
+        /* Confirmation Card */
+        .delete-card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .warning-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .delete-card h2 {
+            color: #b42318;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #718078;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* Donation Details */
+        .donation-details {
+            background: #f3f7f4;
+            border-radius: 9px;
+            padding: 20px;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .donation-details p {
+            padding: 10px 0;
+            border-bottom: 1px solid #dfe9e1;
+            font-size: 14px;
+        }
+
+        .donation-details p:last-child {
+            border-bottom: none;
+        }
+
+        .donation-details strong {
+            color: #17683e;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .delete-btn {
+            background: #c0392b;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #18794e;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: #718078;
+            padding: 25px 10px;
+            font-size: 13px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 650px) {
+
+            .header {
+                padding: 28px 5%;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .delete-card {
+                padding: 23px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+
+        <h1>🌿 Food Donation Management</h1>
+
+        <p>Manage your food donation records safely.</p>
+
+    </div>
+
+
+    <!-- Delete Confirmation -->
+    <div class="container">
+
+        <div class="delete-card">
+
+            <div class="warning-icon">⚠️</div>
+
+            <h2>Delete Food Donation?</h2>
+
+            <p class="description">
+                Are you sure you want to delete this donation?
+                This action cannot be undone.
+            </p>
+
+
+            <!-- Donation Details -->
+            <div class="donation-details">
+
+                <p>
+                    <strong>Food Name:</strong>
+                    {{ donation.food_name }}
+                </p>
+
+                <p>
+                    <strong>Quantity:</strong>
+                    {{ donation.quantity }}
+                </p>
+
+                <p>
+                    <strong>Donor Name:</strong>
+                    {{ donation.donor_name }}
+                </p>
+
+                <p>
+                    <strong>Contact:</strong>
+                    {{ donation.contact }}
+                </p>
+
+                <p>
+                    <strong>Pickup Address:</strong>
+                    {{ donation.pickup_address }}
+                </p>
+
+                <p>
+                    <strong>Donation Date:</strong>
+                    {{ donation.donation_date|date:"d M Y" }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ donation.status }}
+                </p>
+
+            </div>
+
+
+            <!-- Confirmation Buttons -->
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="button-group">
+
+                    <button type="submit" class="btn delete-btn">
+                        Yes, Delete Donation
+                    </button>
+
+                    <a href="{% url 'donation_list' %}" class="btn cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="footer">
+
+        <p>Food Expiry & Waste Management System</p>
+
+        <p>Share Food • Reduce Waste • Support Communities</p>
+
+    </div>
+
+</body>
+</html>

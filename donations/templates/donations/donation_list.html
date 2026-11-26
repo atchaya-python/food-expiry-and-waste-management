@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Donation Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7f4;
+            color: #26352c;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(120deg, #145c38, #26945b);
+            color: white;
+            padding: 35px 6%;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #e0f5e7;
+        }
+
+        /* Main container */
+        .container {
+            width: 92%;
+            max-width: 1300px;
+            margin: 30px auto;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .btn-green {
+            background: #18794e;
+            color: white;
+        }
+
+        .btn-light {
+            background: white;
+            color: #18794e;
+            border: 1px solid #b9d8c3;
+        }
+
+        .btn-blue {
+            background: #2878bd;
+            color: white;
+        }
+
+    
+/* Search and Filter */
+.filter-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+.filter-card h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.filter-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border: 1px solid #cedbd1;
+    border-radius: 7px;
+    font-size: 14px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #20834e;
+}
+
+
+        /* Donation table */
+        .table-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .table-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .table-heading h2 {
+            font-size: 21px;
+        }
+
+        .count {
+            background: #e3f4e8;
+            color: #17683e;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #17683e;
+            color: white;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e8eee9;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #f6faf7;
+        }
+
+        .food-name {
+            color: #205d3c;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .quantity {
+            background: #edf5ef;
+            color: #24643d;
+            padding: 6px 10px;
+            border-radius: 15px;
+        }
+
+        .available {
+            background: #e3f4e8;
+            color: #17683e;
+            padding: 7px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .donated {
+            background: #e6f1ff;
+            color: #2165a8;
+            padding: 7px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .edit-btn {
+            background: #e6f1ff;
+            color: #2165a8;
+            padding: 8px 11px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .delete-btn {
+            background: #fde9e7;
+            color: #b42318;
+            padding: 8px 11px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .mark-btn {
+            background: #18794e;
+            color: white;
+            padding: 8px 11px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .mark-btn:hover {
+            background: #145c38;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 35px 10px;
+        }
+
+        .empty-state h3 {
+            color: #24643d;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #718078;
+            margin-bottom: 18px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 10px;
+            color: #66756b;
+            font-size: 13px;
+        }
+
+/* Tablet Responsive Design */
+@media (max-width: 1100px) {
+    .filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 650px) {
+
+    .header {
+        padding: 28px 5%;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    .navigation .btn {
+        text-align: center;
+    }
+
+    .filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+
+        <h1>🌿 Food Donation Management</h1>
+
+        <p>Share food, support people and reduce food wastage.</p>
+
+    </div>
+
+    <div class="container">
+
+        <!-- Navigation Buttons -->
+        <div class="navigation">
+
+            <a href="{% url 'add_donation' %}" class="btn btn-green">
+                + Add New Donation
+            </a>
+
+            <a href="{% url 'food_list' %}" class="btn btn-light">
+                Food Inventory
+            </a>
+
+            <a href="{% url 'dashboard' %}" class="btn btn-light">
+                Dashboard
+            </a>
+
+            <a href="{% url 'export_donations_csv' %}" class="btn btn-blue">
+                ↓ Download Donation Report
+            </a>
+
+        </div>
+
+
+        <!-- Search and Filter -->
+        <div class="filter-card">
+
+            <h2>🔍 Search and Filter Donations</h2>
+
+            <form method="GET" action="{% url 'donation_list' %}"
+                  class="filter-form">
+
+                <div class="form-group">
+
+                    <label>Search Food or Donor</label>
+
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Enter food name or donor name"
+                        value="{{ search }}"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Donation Status</label>
+
+                    <select name="status">
+
+                        <option value=""
+                            {% if selected_status == '' %}selected{% endif %}>
+                            All Donations
+                        </option>
+
+                        <option value="Available"
+                            {% if selected_status == 'Available' %}selected{% endif %}>
+                            Available
+                        </option>
+
+                        <option value="Donated"
+                            {% if selected_status == 'Donated' %}selected{% endif %}>
+                            Donated
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Donation Date</label>
+
+                    <input
+                        type="date"
+                        name="donation_date"
+                        value="{{ selected_date }}"
+                    >
+
+                </div>
+
+                <button type="submit" class="btn btn-green">
+                    Search and Filter
+                </button>
+
+                <a href="{% url 'donation_list' %}" class="btn btn-light">
+                    Clear
+                </a>
+
+            </form>
+
+        </div>
+
+
+        <!-- Donation List -->
+        <div class="table-card">
+
+            <div class="table-heading">
+
+                <h2>Food Donation Records</h2>
+
+                <span class="count">
+                    {{ donations|length }} Donations Showing
+                </span>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Food Name</th>
+                            <th>Quantity</th>
+                            <th>Donor Name</th>
+                            <th>Contact</th>
+                            <th>Pickup Address</th>
+                            <th>Donation Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for donation in donations %}
+
+                        <tr>
+
+                            <td>
+                                <span class="food-name">
+                                    {{ donation.food_name }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="quantity">
+                                    {{ donation.quantity }}
+                                </span>
+                            </td>
+
+                            <td>{{ donation.donor_name }}</td>
+
+                            <td>{{ donation.contact }}</td>
+
+                            <td>{{ donation.pickup_address }}</td>
+
+                            <td>{{ donation.donation_date|date:"d M Y" }}</td>
+
+                            <td>
+
+                                {% if donation.status == 'Available' %}
+
+                                    <span class="available">
+                                        Available
+                                    </span>
+
+                                    <form method="POST"
+                                          action="{% url 'mark_donated' donation.id %}">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit" class="mark-btn">
+                                            Mark as Donated
+                                        </button>
+
+                                    </form>
+
+                                {% else %}
+
+                                    <span class="donated">
+                                        Donated
+                                    </span>
+
+                                    <p style="margin-top:8px; color:#17683e;">
+                                        Donation Completed!
+                                    </p>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'update_donation' donation.id %}"
+                                   class="edit-btn">
+                                    Edit
+                                </a>
+
+                                <br><br>
+
+                                <a href="{% url 'delete_donation' donation.id %}"
+                                   class="delete-btn">
+                                    Delete
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="8">
+
+                                <div class="empty-state">
+
+                                    <h3>No Donations Found</h3>
+
+                                    {% if search or selected_status or selected_date %}
+
+                                        <p>No donations match your search or filters.</p>
+
+                                    {% else %}
+
+                                        <p>No donation records are available yet.</p>
+
+                                    {% endif %}
+
+                                    <a href="{% url 'add_donation' %}"
+                                       class="btn btn-green">
+                                        + Add New Donation
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div class="footer">
+
+            <p>Food Expiry & Waste Management System</p>
+
+            <p>Share Food • Reduce Waste • Support Communities</p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

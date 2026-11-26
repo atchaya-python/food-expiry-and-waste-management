@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Low Stock Alert</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7f4;
+            color: #26352c;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(120deg, #145c38, #26945b);
+            color: white;
+            padding: 35px 6%;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #e0f5e7;
+            font-size: 15px;
+        }
+
+        /* Main Container */
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .section-title {
+            color: #205d3c;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        /* Summary Card */
+        .summary-card {
+            background: white;
+            border-left: 5px solid #dc3545;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .summary-card h3 {
+            color: #b42318;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .summary-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #dc3545;
+        }
+
+        /* Table Card */
+        .table-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .table-heading h2 {
+            color: #205d3c;
+            font-size: 21px;
+        }
+
+        .count {
+            background: #fde9e7;
+            color: #b42318;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* Responsive Table */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #17683e;
+            color: white;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #e8eee9;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f6faf7;
+        }
+
+        .food-name {
+            color: #205d3c;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .quantity-warning {
+            display: inline-block;
+            background: #fde9e7;
+            color: #b42318;
+            padding: 7px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .status-warning {
+            color: #b42318;
+            background: #fde9e7;
+            padding: 7px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .empty-state .icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            color: #218838;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #718078;
+            font-size: 14px;
+        }
+
+        /* Navigation */
+        .navigation-card {
+            background: white;
+            padding: 22px;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 19px;
+            background: #18794e;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #145c38;
+            transform: translateY(-2px);
+        }
+
+        .btn-light {
+            background: #edf5ef;
+            color: #17683e;
+            border: 1px solid #b9d8c3;
+        }
+
+        .btn-light:hover {
+            background: #dcefe1;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 10px;
+            color: #718078;
+            font-size: 13px;
+        }
+
+        /* Tablet Responsive */
+        @media (max-width: 900px) {
+            .container {
+                width: 94%;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 650px) {
+            .header {
+                padding: 28px 5%;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .table-card {
+                padding: 15px;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .navigation .btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+
+        <h1>🌿 Food Inventory - Low Stock Alert</h1>
+
+        <p>Monitor low-stock food items and maintain your inventory efficiently.</p>
+
+    </div>
+
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <h2 class="section-title">Low Stock Overview</h2>
+
+
+        <!-- Summary -->
+        <div class="summary-card">
+
+            <h3>⚠️ Food Items with Quantity 5 or Less</h3>
+
+            <div class="summary-number">
+                {{ low_stock_foods|length }}
+            </div>
+
+            <p style="color:#718078; margin-top:8px; font-size:14px;">
+                These food items may need restocking.
+            </p>
+
+        </div>
+
+
+        <!-- Low Stock Table -->
+        <div class="table-card">
+
+            <div class="table-heading">
+
+                <h2>Low Stock Food Items</h2>
+
+                <span class="count">
+                    {{ low_stock_foods|length }} Items Found
+                </span>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Food Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Stock Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for food in low_stock_foods %}
+
+                        <tr>
+
+                            <td class="food-name">
+                                {{ food.name }}
+                            </td>
+
+                            <td>
+                                {{ food.category }}
+                            </td>
+
+                            <td>
+                                <span class="quantity-warning">
+                                    ⚠️ {{ food.quantity }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="status-warning">
+                                    Low Stock
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="4">
+
+                                <div class="empty-state">
+
+                                    <div class="icon">✅</div>
+
+                                    <h3>All Stock Levels Look Good!</h3>
+
+                                    <p>No low-stock food items found.</p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <div class="navigation-card">
+
+            <div class="navigation">
+
+                <a href="{% url 'food_list' %}" class="btn">
+                    Food Inventory
+                </a>
+
+                <a href="{% url 'dashboard' %}" class="btn btn-light">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'expiry_alert' %}" class="btn btn-light">
+                    Expiry Alerts
+                </a>
+
+                <a href="{% url 'add_food' %}" class="btn btn-light">
+                    + Add New Food
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="footer">
+
+        <p>Food Expiry & Waste Management System</p>
+
+        <p>Manage Food • Reduce Waste • Support Donations</p>
+
+    </div>
+
+</body>
+</html>
